@@ -1,0 +1,9 @@
+{
+  "name": "Виток — UI Kit and Prototype",
+  "id": "1585879606827423842",
+  "api": "1.0.0",
+  "editorType": ["figma"],
+  "main": "code.js",
+  "documentAccess": "dynamic-page",
+  "networkAccess": { "allowedDomains": ["none"] }
+}

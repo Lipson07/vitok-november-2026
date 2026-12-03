@@ -1,0 +1,24 @@
+name: Vitok CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: code
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - name: Build and smoke-test the container
+        run: |
+          docker build -t vitok-ci .
+          docker run --rm -d --name vitok-ci -p 127.0.0.1:3000:3000 vitok-ci
+          trap 'docker rm -f vitok-ci >/dev/null 2>&1 || true' EXIT
+          curl --silent --show-error --fail --retry 10 --retry-connrefused http://127.0.0.1:3000/api/health

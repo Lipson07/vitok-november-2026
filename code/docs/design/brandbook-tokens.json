@@ -1,0 +1,28 @@
+{
+  "name": "Виток",
+  "version": "1.0",
+  "color": {
+    "paper": "#F3EFE6",
+    "ink": "#202320",
+    "olive": "#242822",
+    "muted": "#5D6257",
+    "rust": "#A8432E",
+    "lime": "#DBE5A4",
+    "line": "#D6CFC1",
+    "ivory": "#FFFDF6"
+  },
+  "typography": {
+    "designFamily": "Inter",
+    "webFallback": "Arial, system-ui, sans-serif",
+    "display": [42, 48],
+    "heading": [20, 24],
+    "body": [14, 16],
+    "caption": [12, 13]
+  },
+  "space": [4, 8, 12, 16, 24, 32, 48],
+  "guidance": {
+    "focus": "Use a visible outline, not only a color shift",
+    "touchTarget": 44,
+    "markClearSpace": "At least one quarter of mark height"
+  }
+}
